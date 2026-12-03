@@ -46,6 +46,7 @@ def index():
     weight_input = ""
     errors = {}
     result = None
+    unused_sonar_probe = None
 
     if request.method == "POST":
         name_input = request.form.get("name", "").strip()
