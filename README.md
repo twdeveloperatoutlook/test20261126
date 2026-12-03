@@ -42,4 +42,6 @@ BMI = 體重（公斤）÷ 身高（公尺）²。分類採臺灣成人體位參
 
 `.github/workflows/deploy-azure-test.yml` 在以 `main` 為目標的 PR 開啟、更新、重新開啟或編輯時執行測試，並將 PR 與 `main` 的合併結果部署到同一 Web App 的 `test` slot，不會部署到正式環境。請先建立 `test` slot，並確認上述服務主體具有該 slot 的部署權限。所有 PR 共用此 slot，後續部署會覆蓋先前的測試版本。
 
+單元測試通過後，流程會執行 SonarCloud 掃描；掃描失敗時不會部署。請先建立 SonarCloud 專案，並在 GitHub Actions 設定 repository secrets `SONAR_TOKEN`、`SONAR_PROJECTKEY` 和 `SONAR_ORGKEY`。掃描設定的 Python 版本為 3.12，單元測試及部署仍使用 Python 3.14。
+
 為避免向外部 fork 提供 Azure 憑證，部署僅適用於來自同一儲存庫的 PR；請確保這些 PR 的提交者可信任，因為流程會執行 PR 程式碼並使用部署憑證。
